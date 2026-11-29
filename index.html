@@ -653,43 +653,36 @@
                 </div>
 
                 <!-- KONTAK BUDIDAYA -->
-                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-6">
-                    <div class="flex items-start gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0"><i class="fa-brands fa-whatsapp text-lg"></i></div>
-                        <div>
-                            <h3 class="font-extrabold text-slate-800">Kontak Budidaya &amp; Pengelola</h3>
-                            <p class="text-xs text-slate-500 mt-0.5">Nomor WhatsApp ini tampil di menu “Budidaya” pada dashboard UMKM.</p>
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-6">
+                    <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0"><i class="fa-brands fa-whatsapp text-lg"></i></div>
+                            <div>
+                                <h3 class="font-extrabold text-slate-800">Kontak Budidaya &amp; Pengelola</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Tambah sebanyak yang dibutuhkan. Semua tampil di menu “Budidaya” pada dashboard UMKM.</p>
+                            </div>
                         </div>
+                        <button onclick="openContactModal()" class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-2xl text-xs font-bold shadow-md shadow-brand-600/20 transition-all active:scale-95">
+                            <i class="fa-solid fa-plus"></i> Tambah Kontak
+                        </button>
                     </div>
-                    <form onsubmit="handleSaveContacts(event)" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="space-y-3 p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                            <div class="text-xs font-extrabold text-slate-500 uppercase tracking-wider"><i class="fa-solid fa-bug mr-1.5 text-brand-600"></i> Pembudidaya Maggot</div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama</label>
-                                <input type="text" id="ctc-maggot-name" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-brand-500 bg-white" placeholder="Nama pembudidaya">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp</label>
-                                <input type="tel" id="ctc-maggot-phone" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-brand-500 bg-white" placeholder="08xxxxxxxxxx">
-                            </div>
-                        </div>
-                        <div class="space-y-3 p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                            <div class="text-xs font-extrabold text-slate-500 uppercase tracking-wider"><i class="fa-solid fa-seedling mr-1.5 text-brand-600"></i> Pengelola Kompos</div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama</label>
-                                <input type="text" id="ctc-kompos-name" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-brand-500 bg-white" placeholder="Nama pengelola">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp</label>
-                                <input type="tel" id="ctc-kompos-phone" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-brand-500 bg-white" placeholder="08xxxxxxxxxx">
-                            </div>
-                        </div>
-                        <div class="md:col-span-2">
-                            <button type="submit" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl transition-all shadow-md shadow-brand-600/20 active:scale-95">
-                                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Kontak
-                            </button>
-                        </div>
-                    </form>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-600">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase font-extrabold text-slate-400 tracking-wider">
+                                <tr>
+                                    <th class="py-4 px-4">Jenis</th>
+                                    <th class="py-4 px-4">Nama</th>
+                                    <th class="py-4 px-4">Nomor WhatsApp</th>
+                                    <th class="py-4 px-4 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-contact-table" class="divide-y divide-slate-100 font-medium"></tbody>
+                        </table>
+                    </div>
+                    <div id="admin-contact-empty" class="hidden text-center py-10">
+                        <i class="fa-solid fa-address-book text-4xl text-slate-300 mb-2"></i>
+                        <p class="text-xs font-semibold text-slate-400">Belum ada kontak. Klik “Tambah Kontak”.</p>
+                    </div>
                 </div>
 
                 <!-- DATA MITRA UMKM -->
@@ -822,6 +815,38 @@
                 <div class="pt-3 flex gap-3 justify-end">
                     <button type="button" onclick="closeFoodModal()" class="px-4 py-2.5 border border-slate-200 text-slate-600 rounded-xl text-xs font-bold">Batal</button>
                     <button type="submit" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold shadow-md">Simpan Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ADD / EDIT KONTAK (ADMIN) -->
+    <div id="contact-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
+            <button onclick="closeContactModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600" aria-label="Tutup">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="text-lg font-extrabold text-slate-800 mb-4" id="contact-modal-title">Tambah Kontak</h3>
+            <form onsubmit="handleSaveContact(event)" class="space-y-4">
+                <input type="hidden" id="contact-id">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Jenis</label>
+                    <select id="contact-type" required class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-brand-500">
+                        <option value="maggot">Pembudidaya Maggot</option>
+                        <option value="kompos">Pengelola Kompos</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama</label>
+                    <input type="text" id="contact-name" required class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-brand-500" placeholder="Contoh: Pak Budi">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp</label>
+                    <input type="tel" id="contact-phone" required class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-brand-500" placeholder="08xxxxxxxxxx">
+                </div>
+                <div class="pt-2 flex gap-3 justify-end">
+                    <button type="button" onclick="closeContactModal()" class="px-4 py-2.5 border border-slate-200 text-slate-600 rounded-xl text-xs font-bold">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold shadow-md">Simpan Kontak</button>
                 </div>
             </form>
         </div>
@@ -969,9 +994,13 @@
         ];
 
         // Nomor contoh — admin menggantinya dari Dashboard Admin.
-        const INITIAL_CONTACTS = {
-            maggot: { name: 'Pak Budi (Budidaya Maggot)', phone: '081234567801' },
-            kompos: { name: 'Bu Rina (Pengelola Kompos)', phone: '081234567802' }
+        const INITIAL_CONTACTS = [
+            { id: 'c-1', type: 'maggot', name: 'Pak Budi (Budidaya Maggot)', phone: '081234567801' },
+            { id: 'c-2', type: 'kompos', name: 'Bu Rina (Pengelola Kompos)', phone: '081234567802' }
+        ];
+        const CONTACT_TYPES = {
+            maggot: { title: 'Pembudidaya Maggot', icon: 'fa-bug', desc: 'Untuk sisa nasi, lauk, dan makanan basah.' },
+            kompos: { title: 'Pengelola Kompos', icon: 'fa-seedling', desc: 'Untuk sisa sayur, buah, dan bahan organik.' }
         };
 
         // --- HELPERS ---
@@ -1023,6 +1052,11 @@
             foods = loadJSON(KEY.foods, INITIAL_FOODS);
             orders = loadJSON(KEY.orders, []);
             contacts = loadJSON(KEY.contacts, INITIAL_CONTACTS);
+            if (!Array.isArray(contacts)) { // migrasi format lama {maggot:{}, kompos:{}}
+                contacts = Object.entries(contacts || {})
+                    .filter(([k, c]) => CONTACT_TYPES[k] && c && (c.name || c.phone))
+                    .map(([k, c]) => ({ id: 'c-' + k, type: k, name: c.name || '', phone: c.phone || '' }));
+            }
         }
         loadState();
 
@@ -1170,6 +1204,7 @@
             saveSession();
             closeFoodModal();
             closeUmkmModal();
+            closeContactModal();
             closeOrderConfirmModal();
             switchAuthMode('login');
             navigateTo('auth');
@@ -1220,7 +1255,7 @@
             if (viewName === 'profile') renderProfile();
             if (viewName === 'umkm') { fillTemplateForm(); renderUmkm(); }
             if (viewName === 'contact') { renderContactCards(); updateWaPreview(); }
-            if (viewName === 'admin') { fillContactForm(); renderAdmin(); }
+            if (viewName === 'admin') renderAdmin();
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -1824,13 +1859,19 @@
         }
 
         function renderContactCards() {
-            const defs = [
-                { key: 'maggot', title: 'Pembudidaya Maggot', icon: 'fa-bug', desc: 'Untuk sisa nasi, lauk, dan makanan basah.' },
-                { key: 'kompos', title: 'Pengelola Kompos', icon: 'fa-seedling', desc: 'Untuk sisa sayur, buah, dan bahan organik.' }
-            ];
-            document.getElementById('ct-cards').innerHTML = defs.map(d => {
-                const c = contacts[d.key] || { name: '', phone: '' };
-                const ready = waNumber(c.phone).length >= 9;
+            document.getElementById('ct-cards').innerHTML = Object.entries(CONTACT_TYPES).map(([type, d]) => {
+                const list = contacts.filter(c => c.type === type && waNumber(c.phone).length >= 9);
+                const cards = list.length ? list.map(c => `
+                    <div class="mt-3 p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="text-sm font-bold text-slate-800 truncate">${esc(c.name)}</div>
+                            <div class="text-xs font-mono text-slate-500 mt-0.5">${esc(c.phone)}</div>
+                        </div>
+                        <button onclick="sendWa('${esc(c.id)}')" class="flex-shrink-0 px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md shadow-emerald-600/20 transition-all active:scale-95 flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i> Kirim
+                        </button>
+                    </div>`).join('')
+                    : '<div class="mt-3 p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-400">Belum ada kontak dari admin.</div>';
                 return `
                     <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
                         <div class="flex items-start gap-3">
@@ -1840,15 +1881,8 @@
                                 <p class="text-[11px] text-slate-400">${d.desc}</p>
                             </div>
                         </div>
-                        <div class="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-                            <div class="text-sm font-bold text-slate-800">${esc(c.name) || '<span class="text-slate-400">Nama belum diisi</span>'}</div>
-                            <div class="text-sm font-mono text-slate-600 mt-0.5">${ready ? esc(c.phone) : '<span class="text-slate-400">Nomor belum diinput admin</span>'}</div>
-                        </div>
-                        <button onclick="sendWa('${d.key}')" ${ready ? '' : 'disabled'} class="mt-4 w-full py-3 ${ready ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 active:scale-95' : 'bg-slate-200 text-slate-400 cursor-not-allowed'} text-xs font-bold rounded-2xl transition-all flex items-center justify-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-base"></i> Kirim via WhatsApp
-                        </button>
-                    </div>
-                `;
+                        ${cards}
+                    </div>`;
             }).join('');
         }
 
@@ -1867,8 +1901,8 @@
             return buildWaMessage(name, qty, false);
         }
 
-        function sendWa(key) {
-            const c = contacts[key];
+        function sendWa(id) {
+            const c = contacts.find(x => x.id === id);
             const num = waNumber(c && c.phone);
             if (num.length < 9) { showToast('Nomor WhatsApp belum diinput admin.', 'error'); return; }
             const msg = readWaInput();
@@ -1888,38 +1922,66 @@
         // =====================================================
         // DASHBOARD ADMIN
         // =====================================================
-        function fillContactForm() {
-            const m = contacts.maggot || {}, k = contacts.kompos || {};
-            document.getElementById('ctc-maggot-name').value = m.name || '';
-            document.getElementById('ctc-maggot-phone').value = m.phone || '';
-            document.getElementById('ctc-kompos-name').value = k.name || '';
-            document.getElementById('ctc-kompos-phone').value = k.phone || '';
+        function openContactModal(id = null) {
+            const c = id ? contacts.find(x => x.id === id) : null;
+            document.getElementById('contact-modal-title').innerText = c ? 'Edit Kontak' : 'Tambah Kontak';
+            document.getElementById('contact-id').value = c ? c.id : '';
+            document.getElementById('contact-type').value = c ? c.type : 'maggot';
+            document.getElementById('contact-name').value = c ? c.name : '';
+            document.getElementById('contact-phone').value = c ? c.phone : '';
+            document.getElementById('contact-modal').classList.remove('hidden');
+        }
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.add('hidden');
         }
 
-        function handleSaveContacts(e) {
+        function handleSaveContact(e) {
             e.preventDefault();
-            const next = {
-                maggot: {
-                    name: document.getElementById('ctc-maggot-name').value.trim(),
-                    phone: document.getElementById('ctc-maggot-phone').value.trim()
-                },
-                kompos: {
-                    name: document.getElementById('ctc-kompos-name').value.trim(),
-                    phone: document.getElementById('ctc-kompos-phone').value.trim()
-                }
-            };
-            for (const key of ['maggot', 'kompos']) {
-                if (next[key].phone && waNumber(next[key].phone).length < 9) {
-                    showToast('Nomor WhatsApp tidak valid. Contoh: 081234567890', 'error');
-                    return;
-                }
+            const id = document.getElementById('contact-id').value;
+            const type = document.getElementById('contact-type').value;
+            const name = document.getElementById('contact-name').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+            if (!CONTACT_TYPES[type]) return;
+            if (waNumber(phone).length < 9) {
+                showToast('Nomor WhatsApp tidak valid. Contoh: 081234567890', 'error');
+                return;
             }
-            contacts = next;
+            if (id) {
+                const c = contacts.find(x => x.id === id);
+                if (!c) return;
+                Object.assign(c, { type, name, phone });
+            } else {
+                contacts.push({ id: 'c-' + Date.now(), type, name, phone });
+            }
             saveData();
-            showToast('Kontak budidaya & pengelola disimpan.', 'success');
+            closeContactModal();
+            showToast(id ? 'Kontak diperbarui.' : 'Kontak ditambahkan.', 'success');
+            renderAdmin();
+        }
+
+        function deleteContact(id) {
+            contacts = contacts.filter(c => c.id !== id);
+            saveData();
+            showToast('Kontak dihapus.', 'info');
+            renderAdmin();
+        }
+
+        function renderAdminContacts() {
+            document.getElementById('admin-contact-empty').classList.toggle('hidden', contacts.length > 0);
+            document.getElementById('admin-contact-table').innerHTML = contacts.map(c => `
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="py-4 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold"><i class="fa-solid ${CONTACT_TYPES[c.type].icon} mr-1.5"></i>${CONTACT_TYPES[c.type].title}</span></td>
+                    <td class="py-4 px-4 font-bold text-slate-800">${esc(c.name)}</td>
+                    <td class="py-4 px-4 font-mono text-xs">${esc(c.phone)}</td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap space-x-1">
+                        <button onclick="openContactModal('${esc(c.id)}')" class="p-2 text-blue-500 hover:text-blue-700 hover:bg-blue-50 rounded-xl transition-all" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button onclick="deleteContact('${esc(c.id)}')" class="p-2 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-xl transition-all" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>
+                    </td>
+                </tr>`).join('');
         }
 
         function renderAdmin() {
+            renderAdminContacts();
             const umkms = users.filter(u => u.role === 'umkm');
             document.getElementById('stat-umkm').innerText = umkms.length;
             document.getElementById('stat-total-food').innerText = foods.length;
